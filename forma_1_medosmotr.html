@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФСВНГ • Академия — Форма № 1. Лист первичного медосмотра</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --bg:#0d0f12; --panel:#14171c; --panel2:#1a1e25; --line:#2c313a;
+    --gold:#d8b45a; --gold-dim:#8f793d; --text:#d6d9de; --muted:#8a8f98;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Roboto Condensed',Arial,sans-serif;
+    min-height:100vh; padding:24px 16px 60px;
+  }
+  .wrap{max-width:860px; margin:0 auto;}
+
+  /* HEADER */
+  .org{font-family:'Roboto Mono',monospace; font-size:11px; letter-spacing:.35em;
+       color:var(--gold-dim); text-transform:uppercase; text-align:center;}
+  h1{font-size:30px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold);
+     text-align:center; margin:6px 0 2px; font-weight:700;}
+  .subtitle{text-align:center; font-size:17px; letter-spacing:.2em; color:var(--text); text-transform:uppercase;}
+  .tag{text-align:center; font-family:'Roboto Mono',monospace; font-size:10px; color:var(--muted);
+       letter-spacing:.3em; text-transform:uppercase; margin-top:4px;}
+  .rule{height:2px; margin:18px 0 26px;
+        background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);}
+
+  /* PANELS */
+  .panel{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--gold-dim);
+         padding:20px 22px 22px; margin-bottom:22px;}
+  .panel h2{font-size:15px; letter-spacing:.25em; color:var(--gold); text-transform:uppercase;
+            margin-bottom:16px; display:flex; align-items:center; gap:12px;}
+  .panel h2 .num{font-family:'Roboto Mono',monospace; font-size:11px; color:var(--muted);
+                 border:1px solid var(--line); padding:3px 8px;}
+
+  /* FIELDS */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid .full{grid-column:1/-1;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}}
+  .field label{display:block; font-family:'Roboto Mono',monospace; font-size:10px;
+               letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;}
+  input,select,textarea{
+    width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--text);
+    padding:10px 12px; font-family:'Roboto Mono',monospace; font-size:13px; outline:none;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--gold-dim);}
+  textarea{resize:vertical; min-height:64px;}
+  .opts{display:flex; gap:10px; flex-wrap:wrap;}
+  .opt{flex:1; min-width:120px; text-align:center; padding:9px 10px; border:1px solid var(--line);
+       background:var(--panel2); cursor:pointer; font-family:'Roboto Mono',monospace; font-size:12px;
+       letter-spacing:.06em; color:var(--muted); user-select:none;}
+  .opt.sel{border-color:var(--gold); color:var(--gold); background:rgba(216,180,90,.08);}
+
+  /* BUTTONS */
+  .btnrow{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;}
+  button{
+    flex:1; min-width:170px; padding:13px 10px; cursor:pointer; border:1px solid var(--gold-dim);
+    background:linear-gradient(180deg,rgba(216,180,90,.14),rgba(216,180,90,.05));
+    color:var(--gold); font-family:'Roboto Mono',monospace; font-size:12px;
+    letter-spacing:.2em; text-transform:uppercase; transition:.15s;
+  }
+  button:hover{background:rgba(216,180,90,.22);}
+  button.ghost{border-color:var(--line); color:var(--muted); background:transparent;}
+  button.ghost:hover{color:var(--text); border-color:var(--muted);}
+
+  /* DOC PREVIEW */
+  #doc{background:var(--panel); border:1px solid var(--line); padding:28px 30px; display:none;}
+  #doc .doc-org{font-family:'Roboto Mono',monospace; font-size:10px; letter-spacing:.3em;
+                color:var(--gold-dim); text-align:center; text-transform:uppercase;}
+  #doc .doc-title{text-align:center; color:var(--gold); font-size:22px; letter-spacing:.15em;
+                  text-transform:uppercase; margin:8px 0 2px; font-weight:700;}
+  #doc .doc-sub{text-align:center; font-family:'Roboto Mono',monospace; font-size:10px;
+                color:var(--muted); letter-spacing:.25em; text-transform:uppercase;}
+  #doc table{width:100%; border-collapse:collapse; margin-top:18px;}
+  #doc td{border:1px solid var(--line); padding:9px 12px; font-size:14px; vertical-align:top;}
+  #doc td.k{width:34%; color:var(--muted); font-family:'Roboto Mono',monospace; font-size:11px;
+            letter-spacing:.08em; text-transform:uppercase;}
+  #doc td.v{color:var(--text);}
+  #doc .sep td{background:var(--panel2); color:var(--gold); font-size:12px;
+               font-family:'Roboto Mono',monospace; letter-spacing:.2em; text-transform:uppercase;}
+  #doc .sig{margin-top:22px; font-family:'Roboto Mono',monospace; font-size:12px; color:var(--muted);}
+  .hint{text-align:center; font-family:'Roboto Mono',monospace; font-size:10px; color:var(--muted);
+        letter-spacing:.15em; text-transform:uppercase; margin:14px 0 8px;}
+  #toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%);
+         background:var(--panel2); border:1px solid var(--gold-dim); color:var(--gold);
+         padding:10px 22px; font-family:'Roboto Mono',monospace; font-size:12px;
+         letter-spacing:.1em; opacity:0; pointer-events:none; transition:.3s; z-index:99;}
+  #toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="org">ФСВНГ • Академия войск Национальной гвардии</div>
+  <h1>⚕ Медицинское подразделение</h1>
+  <div class="subtitle">Форма № 1. Лист первичного медосмотра</div>
+  <div class="tag">Служебная документация</div>
+  <div class="rule"></div>
+
+  <!-- 01 -->
+  <div class="panel">
+    <h2><span class="num">01</span> Общие сведения</h2>
+    <div class="grid">
+      <div class="field full"><label>Дата и время осмотра</label>
+        <input type="datetime-local" id="f_datetime"></div>
+      <div class="field full"><label>ФИО гражданина</label>
+        <input type="text" id="f_name" placeholder="Иванов Иван Иванович"></div>
+      <div class="field"><label>ID</label>
+        <input type="text" id="f_id" placeholder="@user_id"></div>
+      <div class="field"><label>Проведено</label>
+        <input type="text" id="f_conducted" placeholder="Первичный медосмотр"></div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="panel">
+    <h2><span class="num">02</span> Осмотр</h2>
+    <div class="grid">
+      <div class="field full"><label>1. Установление личности</label>
+        <div class="opts" id="opt_identity" data-group="identity">
+          <div class="opt" data-v="Подтверждено">Подтверждено</div>
+          <div class="opt" data-v="Не подтверждено">Не подтверждено</div>
+        </div></div>
+      <div class="field full"><label>2. Прохождение первого этапа набора</label>
+        <div class="opts" id="opt_stage" data-group="stage">
+          <div class="opt sel" data-v="Подтверждено">Подтверждено</div>
+          <div class="opt" data-v="Не подтверждено">Не подтверждено</div>
+        </div></div>
+      <div class="field full"><label>3. Жалобы на состояние здоровья</label>
+        <textarea id="f_complaints" placeholder="Отсутствуют / указать"></textarea></div>
+      <div class="field"><label>4. Рост (см)</label>
+        <input type="text" id="f_height" placeholder="180"></div>
+      <div class="field"><label>4. Вес (кг)</label>
+        <input type="text" id="f_weight" placeholder="80"></div>
+      <div class="field full"><label>5. Хронические заболевания</label>
+        <textarea id="f_chronic" placeholder="Отсутствуют / указать"></textarea></div>
+      <div class="field full"><label>6. Принимаемые препараты</label>
+        <textarea id="f_meds" placeholder="Не принимает / указать"></textarea></div>
+      <div class="field full"><label>7. Обследование на противопоказания</label>
+        <textarea id="f_screening" placeholder="Проведено, противопоказаний не выявлено"></textarea></div>
+      <div class="field full"><label>Медицинский сотрудник</label>
+        <input type="text" id="f_medic" placeholder="Имя Фамилия | Статический ID"></div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="panel">
+    <h2><span class="num">03</span> Результат осмотра</h2>
+    <div class="grid">
+      <div class="field full"><label>8. Результат осмотра</label>
+        <div class="opts" id="opt_result" data-group="result">
+          <div class="opt" data-v="Годен">Годен</div>
+          <div class="opt" data-v="Годен с ограничениями">Годен с ограничениями</div>
+          <div class="opt" data-v="Не годен">Не годен</div>
+        </div></div>
+      <div class="field full"><label>9. Основание отказа (если не годен)</label>
+        <textarea id="f_refusal" placeholder="Указывается только при результате «не годен»"></textarea></div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="panel">
+    <h2><span class="num">04</span> Передача инструктору</h2>
+    <div class="grid">
+      <div class="field"><label>ФИО инструктора</label>
+        <input type="text" id="f_inst_name" placeholder="Имя Фамилия"></div>
+      <div class="field"><label>Время передачи</label>
+        <input type="text" id="f_inst_time" placeholder="15:30 МСК"></div>
+      <div class="field full"><label>10. Подпись медицинского сотрудника</label>
+        <input type="text" id="f_sign" placeholder="Подпись / ссылка на подпись"></div>
+    </div>
+    <div class="btnrow">
+      <button onclick="buildDoc()">Сформировать бланк</button>
+      <button class="ghost" onclick="clearAll()">Очистить поля</button>
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div id="doc">
+    <div class="doc-org">ФСВНГ • Академия войск Национальной гвардии</div>
+    <div class="doc-title">⚕ Форма № 1</div>
+    <div class="doc-sub">Лист первичного медосмотра • Служебная документация</div>
+    <table id="docTable"></table>
+    <div class="sig" id="docSig"></div>
+  </div>
+
+  <div class="hint" id="exportRow" style="display:none">Скачайте изображение и прикрепите его к сообщению в Discord.</div>
+  <div class="btnrow" id="exportBtns" style="display:none">
+    <button onclick="dlPNG()">Скачать заключение PNG</button>
+    <button onclick="copyDiscord()">Копировать для Discord</button>
+    <button class="ghost" onclick="printPDF()">Сохранить PDF / печать</button>
+    <button class="ghost" onclick="dlTXT()">Скачать TXT</button>
+  </div>
+
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll('.opts').forEach(box=>{
+  box.addEventListener('click', e=>{
+    if(!e.target.classList.contains('opt')) return;
+    box.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+    e.target.classList.add('sel');
+  });
+});
+const pick = id => $(id).querySelector('.opt.sel')?.dataset.v || '—';
+const val = id => $(id).value.trim() || '—';
+
+const rows = [
+  ['01. ОБЩИЕ СВЕДЕНИЯ', null],
+  ['Дата и время осмотра', () => $('f_datetime').value ? $('f_datetime').value.replace('T',' • ') : '—'],
+  ['ФИО гражданина', () => val('f_name')],
+  ['ID', () => val('f_id')],
+  ['Проведено', () => val('f_conducted')],
+  ['02. ОСМОТР', null],
+  ['1. Установление личности', () => pick('opt_identity')],
+  ['2. Первый этап набора', () => pick('opt_stage')],
+  ['3. Жалобы на здоровье', () => val('f_complaints')],
+  ['4. Рост / вес', () => (val('f_height')!=='—'||val('f_weight')!=='—') ? `${val('f_height')} см / ${val('f_weight')} кг` : '—'],
+  ['5. Хронические заболевания', () => val('f_chronic')],
+  ['6. Принимаемые препараты', () => val('f_meds')],
+  ['7. Обследование на противопоказания', () => val('f_screening')],
+  ['Медицинский сотрудник', () => val('f_medic')],
+  ['03. РЕЗУЛЬТАТ ОСМОТРА', null],
+  ['8. Результат осмотра', () => pick('opt_result')],
+  ['9. Основание отказа', () => pick('opt_result')==='Не годен' ? val('f_refusal') : '—'],
+  ['04. ПЕРЕДАЧА ИНСТРУКТОРУ', null],
+  ['ФИО инструктора', () => val('f_inst_name')],
+  ['Время передачи', () => val('f_inst_time')],
+];
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function buildDoc(){
+  let html = '';
+  rows.forEach(([k,fn])=>{
+    html += fn
+      ? `<tr><td class="k">${k}</td><td class="v">${esc(fn())}</td></tr>`
+      : `<tr class="sep"><td colspan="2">${k}</td></tr>`;
+  });
+  $('docTable').innerHTML = html;
+  $('docSig').innerHTML = '10. Подпись: ' + esc(val('f_sign'));
+  $('doc').style.display = 'block';
+  $('exportRow').style.display = 'block';
+  $('exportBtns').style.display = 'flex';
+  $('doc').scrollIntoView({behavior:'smooth'});
+  toast('Бланк сформирован');
+}
+
+function clearAll(){
+  document.querySelectorAll('input,textarea').forEach(i=>i.value='');
+  ['opt_identity','opt_result'].forEach(id=>{
+    $(id).querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+    $(id).querySelector('.opt').classList.add('sel');
+  });
+  $('doc').style.display='none'; $('exportRow').style.display='none';
+  $('exportBtns').style.display='none';
+  toast('Поля очищены');
+}
+
+function dlPNG(){
+  html2canvas($('doc'),{backgroundColor:'#14171c',scale:2}).then(c=>{
+    const a=document.createElement('a');
+    a.download='forma_1_medosmotr_'+Date.now()+'.png';
+    a.href=c.toDataURL('image/png'); a.click();
+  });
+}
+function copyDiscord(){
+  let t='**ФСВНГ • Академия — Форма № 1. Лист первичного медосмотра**\n';
+  rows.forEach(([k,fn])=>{ if(fn) t+=`> **${k}:** ${fn()}\n`; });
+  t+=`> **10. Подпись:** ${val('f_sign')}`;
+  navigator.clipboard.writeText(t).then(()=>toast('Скопировано для Discord'));
+}
+function printPDF(){
+  const w=window.open('','_blank');
+  w.document.write('<title>Форма № 1</title><body style="font-family:monospace;padding:30px">'+$('doc').outerHTML+'</body>');
+  w.document.close(); w.print();
+}
+function dlTXT(){
+  let t='=== ФСВНГ • АКАДЕМИЯ ВОЙСК НАЦИОНАЛЬНОЙ ГВАРДИИ ===\n';
+  t+='ФОРМА № 1. ЛИСТ ПЕРВИЧНОГО МЕДОСМОТРА\n\n';
+  rows.forEach(([k,fn])=>{ if(fn) t+=`${k}: ${fn()}\n`; });
+  t+=`10. Подпись: ${val('f_sign')}\n`;
+  const b=new Blob([t],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download='forma_1_medosmotr.txt'; a.click();
+}
+
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2200);
+}
+</script>
+</body>
+</html>
